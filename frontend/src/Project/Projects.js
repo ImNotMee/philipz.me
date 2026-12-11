@@ -1,13 +1,13 @@
 import React from "react";
 import "./projects.css";
 import Projectbox from "./Projectbox.js";
-import { personalProjects, academicProjects } from "../constants/const";
+import { personalProjects, academicProjects, featuredProjects } from "../constants/const";
 
 const Projects = () => {
   const renderProjects = (projects) =>
     projects.map((project, index) => (
       <Projectbox
-        key={index}
+        key={`${project.title}-${index}`}
         title={project.title}
         pic={project.pic}
         text={project.text}
@@ -19,6 +19,16 @@ const Projects = () => {
   return (
     <div className="projects-body">
       <div className="projects-content">
+        <section className="projects-section">
+          <h3 className="section-header">
+            <i className="fas fa-star"></i>
+            Featured
+          </h3>
+          <div className="projects-grid">
+            {renderProjects(featuredProjects)}
+          </div>
+        </section>
+
         <section className="projects-section">
           <h3 className="section-header">
             <i className="fas fa-code-branch"></i>

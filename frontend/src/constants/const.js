@@ -4,7 +4,7 @@ export const workExperiences = [
         company: "Paymentus",
         title: "Full Stack Engineer",
         duration: "Oct 2024 - Present",
-        description: "ngineered custom solutions on a large-scale payment platform, contributing to new feature development and system improvements across multiple projects.",
+        description: "Engineered custom solutions on a large-scale payment platform, contributing to new feature development and system improvements across multiple projects.",
         technologies: ["Java", "JavaScript", "Node.js", "ReactJS", "Apache FreeMarker", "HTML & CSS", "Kubernetes", "Tomcat"]
     },
     {
@@ -24,7 +24,7 @@ export const workExperiences = [
     {
         company: "UKG",
         title: "Software Engineer I",
-        duration: "May 2021 - Dec 2022",  
+        duration: "May 2021 - Dec 2022",
         description: "Developed and maintained backend systems, driving enhancements and ensuring stability for enterprise-scale notification services.",
         technologies: ["Java", "Spring Boot", "Kafka", "RabbitMQ", "Docker", "Git", "AWS SES,SQS & SNS", "OAuth", "REST API", "AWS S3", "OpenAPI"]
     },
@@ -85,7 +85,7 @@ export const toolsTechnologies = [
     { name: "AWS S3", proficiency: 60 }
 ];
 
-export const aboutMeText = "Hey, I’m a University of Toronto Computer Science grad with a passion for backend development and DevOps. Over the past few years, I’ve enjoyed working on systems that are fast, reliable, and easy to scale — and I’m always exploring new technologies to bring into my work.";
+export const aboutMeText = "Hey, I'm a University of Toronto Computer Science grad and software engineer focused on backend systems and DevOps. I build and operate services that stay fast, reliable, and easy to scale — from messaging platforms to large-scale payment features.";
 
 export const sectionHeaders = {
     aboutMe: "About Me",
@@ -95,6 +95,9 @@ export const sectionHeaders = {
     toolsTechnologies: "Tools & Technologies"
 };
 
+export const CONTACT_EMAIL = "philipzz1@outlook.com";
+export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`;
+
 // Project Consts
 export const personalProjects = [
     {
@@ -103,6 +106,7 @@ export const personalProjects = [
       text: "A mobile application built using React Native to bridge the cultural divide between English and French-speaking communities in Quebec. (Built during ConUHacks IV)",
       url: "https://github.com/alvintangz/angleo",
       link: "",
+      featured: true,
     },
     {
       title: "SenpaiBot (Discord Server Bot)",
@@ -110,6 +114,7 @@ export const personalProjects = [
       text: "A Python-based bot using Discord API, designed for our team's Discord server with gaming-friendly features.",
       url: "https://github.com/SnoopySnipe/SenpaiBot",
       link: "",
+      featured: true,
     },
     {
       title: "Rhythm Rivals",
@@ -123,24 +128,26 @@ export const personalProjects = [
       pic: "icons/html.png",
       text: "A project built using vanilla JS, HTML, and CSS to familiarize myself with these technologies.",
       url: "https://github.com/ImNotMee/ImNotMee.github.io",
-      link: "http://ImNotMee.github.io",
+      link: "https://ImNotMee.github.io",
     },
   ];
-  
+
   export const academicProjects = [
     {
       title: "ChronoJS",
       pic: "icons/javascript.png",
       text: "A customizable calendar front-end library built using vanilla JavaScript.",
       url: "https://github.com/ImNotMee/ChronoJS",
-      link: "https://chronojs.herokuapp.com/index.html",
+      link: "",
+      featured: true,
     },
     {
       title: "Health Tracker",
       pic: "icons/javascript.png",
       text: "An app for tracking physical, medical, and mental health data, with a COVID tracker for nearby locations. Built using React.js and Node.js.",
       url: "https://github.com/ImNotMee/HealthTracker",
-      link: "https://csc309-2020-team27.herokuapp.com/",
+      link: "",
+      featured: true,
     },
     {
       title: "TEQ Reporting App",
@@ -148,6 +155,7 @@ export const personalProjects = [
       text: "A Python app for TEQ to centralize data from agencies and generate reports and summaries.",
       url: "https://github.com/ImNotMee/TEQ-App",
       link: "",
+      featured: true,
     },
     {
       title: "BigBoiBank$",
@@ -156,40 +164,30 @@ export const personalProjects = [
       url: "https://github.com/ImNotMee/BigBoiBank",
       link: "",
     },
-    {
-      title: "A Simple Search Engine",
-      pic: "icons/c.png",
-      text: "A C program to search .txt files for a keyword and output the number of occurrences in each file using forking and piping.",
-      url: "",
-      link: "",
-    },
   ];
-  
+
+  export const featuredProjects = [...personalProjects, ...academicProjects].filter(
+    (project) => project.featured
+  );
+
   // Consts
   export const profileInfo = {
     name: "Philip",
-    alumniTag: "An UofT Alumni",
-    copyrightYear: "2025",
+    alumniTag: "UofT Alumni",
+    copyrightYear: "2026",
   };
-  
+
   export const NAV_BUTTONS = [
     {
       label: "About Me",
-      value: "me",
-      onClick: () => console.log('Navigate to About Me'),
+      path: "/about",
     },
     {
       label: "Projects",
-      value: "projects",
-      onClick: () => console.log('Navigate to Projects'),
-    },
-    {
-      label: "Contact me",
-      value: "contact",
-      onClick: () => window.location = 'mailto:philip.zhang@mail.utoronto.ca',
+      path: "/projects",
     },
   ];
-  
+
   export const SOCIAL_LINKS = [
     {
       name: 'Instagram',

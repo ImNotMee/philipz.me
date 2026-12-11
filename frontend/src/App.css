@@ -6,15 +6,41 @@ h1, h2, h3 {
   color: #ffffff;
 }
 
-/*Buttons styling*/
+/* Buttons */
 .button-style {
-  border-radius: 12%;
-  width: 100px;
-  height:5vh;
-  text-align:center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-align: center;
   color: #ffffff;
-  border: none;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.button-style:hover {
   background-color: #388cd6;
+  border-color: #388cd6;
+  color: #ffffff;
+}
+
+.button-style:focus {
+  outline: none;
+  border-color: #388cd6;
+  box-shadow: 0 0 0 2px rgba(56, 140, 214, 0.35);
+}
+
+.button-style:active {
+  background-color: #2f7ab8;
+  border-color: #2f7ab8;
 }
 
 .navbuttons {
@@ -22,9 +48,4 @@ h1, h2, h3 {
   margin-left: auto;
   margin-right: auto;
   max-width: 75%;
-}
-
-.pad{
-  padding-bottom: 3vh;
-  text-align: center;
 }
