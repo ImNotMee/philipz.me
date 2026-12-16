@@ -173,7 +173,6 @@ export const personalProjects = [
     text: "A dietitian website for booking private nutrition and diet consultations, built with React, Vite, and Tailwind CSS, and hosted on Firebase Hosting.",
     url: "",
     link: "https://tiffanylamnutrition.com/",
-    featured: true,
   },
   {
     title: "Angleo",
@@ -181,7 +180,6 @@ export const personalProjects = [
     text: "A mobile application built using React Native to bridge the cultural divide between English and French-speaking communities in Quebec. (Built during ConUHacks IV)",
     url: "https://github.com/alvintangz/angleo",
     link: "",
-    featured: true,
   },
   {
     title: "SenpaiBot (Discord Server Bot)",
@@ -189,7 +187,6 @@ export const personalProjects = [
     text: "A Python-based bot using Discord API, designed for our team's Discord server with gaming-friendly features.",
     url: "https://github.com/SnoopySnipe/SenpaiBot",
     link: "",
-    featured: true,
   },
   {
     title: "Rhythm Rivals",
@@ -245,7 +242,6 @@ export const academicProjects = [
     text: "A customizable calendar front-end library built using vanilla JavaScript.",
     url: "https://github.com/ImNotMee/ChronoJS",
     link: "https://imnotmee.github.io/ChronoJS/index.html",
-    featured: true,
   },
   {
     title: "Health Tracker",
@@ -253,7 +249,6 @@ export const academicProjects = [
     text: "An app for tracking physical, medical, and mental health data, with a COVID tracker for nearby locations. Built using React.js and Node.js.",
     url: "https://github.com/ImNotMee/HealthTracker",
     link: "",
-    featured: true,
   },
   {
     title: "TEQ Reporting App",
@@ -261,7 +256,6 @@ export const academicProjects = [
     text: "A Python app for TEQ to centralize data from agencies and generate reports and summaries.",
     url: "https://github.com/ImNotMee/TEQ-App",
     link: "",
-    featured: true,
   },
   {
     title: "BigBoiBank$",
@@ -278,10 +272,6 @@ export const academicProjects = [
     link: "",
   },
 ];
-
-export const featuredProjects = [...personalProjects, ...academicProjects].filter(
-  (project) => project.featured
-);
 
 export const profileInfo = {
   name: "Philip",

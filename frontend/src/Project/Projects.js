@@ -2,10 +2,7 @@ import React, { useEffect, useState } from "react";
 import "./projects.css";
 import Projectbox from "./Projectbox.js";
 import { fetchProjects } from "../api/portfolio";
-import {
-  defaultProjects,
-  featuredProjects as defaultFeatured,
-} from "../constants/const";
+import { defaultProjects } from "../constants/const";
 
 const Projects = () => {
   const [projects, setProjects] = useState(defaultProjects);
@@ -32,11 +29,6 @@ const Projects = () => {
     };
   }, []);
 
-  const featured = [...projects.personal, ...projects.academic].filter(
-    (project) => project.featured
-  );
-  const featuredList = featured.length > 0 ? featured : defaultFeatured;
-
   const renderProjects = (list) =>
     list.map((project, index) => (
       <Projectbox
@@ -62,18 +54,8 @@ const Projects = () => {
       <div className="projects-content">
         <section className="projects-section">
           <h3 className="section-header">
-            <i className="fas fa-star"></i>
-            Featured
-          </h3>
-          <div className="projects-grid">
-            {renderProjects(featuredList)}
-          </div>
-        </section>
-
-        <section className="projects-section">
-          <h3 className="section-header">
             <i className="fas fa-code-branch"></i>
-            Personal Projects
+            Projects
           </h3>
           <div className="projects-grid">
             {renderProjects(projects.personal)}
