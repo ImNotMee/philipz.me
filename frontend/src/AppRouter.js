@@ -1,15 +1,12 @@
 import React from "react";
-import { HashRouter as Router, Route, Switch } from "react-router-dom";
-import Portfolio from './Portfolio/Portfolio.js';
-import ErrorPage from './components/ErrorPage.js';
+import { HashRouter as Router, Route } from "react-router-dom";
+import Portfolio from "./Portfolio/Portfolio.js";
 
 function AppRouter() {
   return (
     <Router>
-      <Switch>
-        <Route path="/" exact component={Portfolio}/>
-        <Route component={ErrorPage}/>
-      </Switch>
+      {/* Portfolio owns /about and /projects; keep this non-exact so nested routes work */}
+      <Route path="/" component={Portfolio} />
     </Router>
   );
 }

@@ -1,12 +1,16 @@
 const express = require('express');
-const scraperRoutes = require('./routes/routes');
+const cors = require('cors');
+const portfolioRoutes = require('./routes/portfolioRoutes');
 
 const app = express();
 
-// Middleware
+app.use(cors());
 app.use(express.json());
 
-// Routes
-app.use('/api/posts', scraperRoutes);
+app.use('/api/portfolio', portfolioRoutes);
+
+app.get('/api/health', (_req, res) => {
+  res.json({ ok: true });
+});
 
 module.exports = app;

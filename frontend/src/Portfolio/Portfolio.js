@@ -4,6 +4,7 @@ import './portfolio.css';
 import Projects from '../Project/Projects.js';
 import Main from '../Main/Main.js';
 import Welcome from '../Welcome/welcome.js';
+import ErrorPage from '../components/ErrorPage.js';
 import { profileInfo, SOCIAL_LINKS, NAV_BUTTONS, CONTACT_MAILTO } from "../constants/const";
 
 class Portfolio extends Component {
@@ -17,7 +18,7 @@ class Portfolio extends Component {
         <Route exact path="/" render={() => <Welcome onContinue={this.handleContinue} />} />
         <Route path="/about" component={Main} />
         <Route path="/projects" component={Projects} />
-        <Route render={() => <Welcome onContinue={this.handleContinue} />} />
+        <Route component={ErrorPage} />
       </Switch>
     );
   };

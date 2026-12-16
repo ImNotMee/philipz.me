@@ -7,12 +7,27 @@ yarn.lock
 
 # React.js
 /build
-/.env
-/.env.local
-/.env.development
-/.env.test
-/.env.production
 /dist
+frontend/build/
+**/build/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+**/.env
+!**/.env.example
+frontend/.env
+frontend/.env.local
+frontend/.env.development
+frontend/.env.test
+frontend/.env.production
+backend/.env
+backend/src/.env
+backend/serviceAccountKey.json
+**/serviceAccountKey.json
+*-firebase-adminsdk-*.json
+
 
 # Logs
 logs

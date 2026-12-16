@@ -14,7 +14,9 @@ const Projectbox = ({ title, text, pic, url, link }) => {
       <div className="project-details">
         <h2 className="project-title">
           {title}
-          <img className="icon project-icon" src={pic} alt={`${title} icon`} />
+          {pic && (
+            <img className="icon project-icon" src={pic} alt={`${title} icon`} />
+          )}
           {renderIcon(url, "icons/GitHub-black.png", "GitHub link")}
           {renderIcon(link, "icons/link.png", "Live link")}
         </h2>

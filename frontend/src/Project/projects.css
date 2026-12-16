@@ -5,6 +5,16 @@
   color: #333;
 }
 
+.content-status {
+  color: #555;
+  font-size: 1.05rem;
+  margin: 2rem 0;
+}
+
+.content-error {
+  color: #c0392b;
+}
+
 .projects-content {
   display: flex;
   flex-direction: column;

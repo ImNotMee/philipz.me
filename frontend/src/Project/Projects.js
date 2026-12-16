@@ -1,11 +1,44 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./projects.css";
 import Projectbox from "./Projectbox.js";
-import { personalProjects, academicProjects, featuredProjects } from "../constants/const";
+import { fetchProjects } from "../api/portfolio";
+import {
+  defaultProjects,
+  featuredProjects as defaultFeatured,
+} from "../constants/const";
 
 const Projects = () => {
-  const renderProjects = (projects) =>
-    projects.map((project, index) => (
+  const [projects, setProjects] = useState(defaultProjects);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    fetchProjects()
+      .then((data) => {
+        if (!cancelled) {
+          setProjects({
+            personal: data.personal || [],
+            academic: data.academic || [],
+          });
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const featured = [...projects.personal, ...projects.academic].filter(
+    (project) => project.featured
+  );
+  const featuredList = featured.length > 0 ? featured : defaultFeatured;
+
+  const renderProjects = (list) =>
+    list.map((project, index) => (
       <Projectbox
         key={`${project.title}-${index}`}
         title={project.title}
@@ -16,6 +49,14 @@ const Projects = () => {
       />
     ));
 
+  if (loading) {
+    return (
+      <div className="projects-body">
+        <p className="content-status">Loading projects…</p>
+      </div>
+    );
+  }
+
   return (
     <div className="projects-body">
       <div className="projects-content">
@@ -25,7 +66,7 @@ const Projects = () => {
             Featured
           </h3>
           <div className="projects-grid">
-            {renderProjects(featuredProjects)}
+            {renderProjects(featuredList)}
           </div>
         </section>
 
@@ -35,7 +76,7 @@ const Projects = () => {
             Personal Projects
           </h3>
           <div className="projects-grid">
-            {renderProjects(personalProjects)}
+            {renderProjects(projects.personal)}
           </div>
         </section>
 
@@ -45,7 +86,7 @@ const Projects = () => {
             Academic Projects
           </h3>
           <div className="projects-grid">
-            {renderProjects(academicProjects)}
+            {renderProjects(projects.academic)}
           </div>
         </section>
       </div>

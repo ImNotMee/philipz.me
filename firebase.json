@@ -5,6 +5,34 @@
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/api/**",
+        "function": {
+          "functionId": "api",
+          "region": "us-central1"
+        }
+      }
     ]
+  },
+  "functions": [
+    {
+      "source": "backend",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "serviceAccountKey.json",
+        ".env",
+        ".env.*",
+        "*.local"
+      ]
+    }
+  ],
+  "firestore": {
+    "rules": "frontend/firestore.rules"
   }
 }
